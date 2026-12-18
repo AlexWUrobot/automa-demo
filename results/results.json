@@ -1,0 +1,140 @@
+{
+  "args": {
+    "design": "offline",
+    "demos": 50,
+    "epochs": 40,
+    "eval": 50,
+    "variants": [
+      "automa",
+      "outputs_only",
+      "baseline_e2e"
+    ],
+    "seeds": [
+      0
+    ],
+    "threads": 4,
+    "out": "results"
+  },
+  "results": {
+    "automa": [
+      {
+        "success": {
+          "reach": 0.68,
+          "pick": 0.42,
+          "place": 0.88,
+          "push": 0.66,
+          "mean": 0.66
+        },
+        "probe": {
+          "LANG": {
+            "attn_on_target": 0.9997991323471069
+          },
+          "OBJECT": {
+            "attn_on_target": 0.8745488524436951,
+            "out_err": 0.03137528523802757
+          },
+          "DEST": {
+            "attn_on_target": 0.9145026803016663,
+            "out_err": 0.022897854447364807
+          },
+          "GRIPPER": {
+            "attn_on_target": 0.8992474675178528,
+            "out_err": 0.01795797049999237
+          },
+          "OBJ_OFFSET": {
+            "attn_on_target": 0.9495447278022766,
+            "out_err": 0.037324827164411545
+          },
+          "DEST_OFFSET": {
+            "attn_on_target": 0.8749740719795227,
+            "out_err": 0.0301229115575552
+          },
+          "CONTROL": {
+            "attn_on_target": 0.9284995198249817
+          }
+        },
+        "train_s": 838.7453491687775
+      }
+    ],
+    "outputs_only": [
+      {
+        "success": {
+          "reach": 0.12,
+          "pick": 0.02,
+          "place": 0.04,
+          "push": 0.02,
+          "mean": 0.049999999999999996
+        },
+        "probe": {
+          "LANG": {
+            "attn_on_target": 7.021445981081342e-06
+          },
+          "OBJECT": {
+            "attn_on_target": 0.6921490430831909,
+            "out_err": 0.13723693788051605
+          },
+          "DEST": {
+            "attn_on_target": 0.9982681274414062,
+            "out_err": 0.033826932311058044
+          },
+          "GRIPPER": {
+            "attn_on_target": 0.001178134698420763,
+            "out_err": 0.01590246707201004
+          },
+          "OBJ_OFFSET": {
+            "attn_on_target": 0.003678700653836131,
+            "out_err": 0.13507306575775146
+          },
+          "DEST_OFFSET": {
+            "attn_on_target": 0.02577948570251465,
+            "out_err": 0.05052761361002922
+          },
+          "CONTROL": {
+            "attn_on_target": 0.555679976940155
+          }
+        },
+        "train_s": 586.4267525672913
+      }
+    ],
+    "baseline_e2e": [
+      {
+        "success": {
+          "reach": 0.0,
+          "pick": 0.0,
+          "place": 0.0,
+          "push": 0.0,
+          "mean": 0.0
+        },
+        "probe": {
+          "LANG": {
+            "attn_on_target": 5.614388555841288e-06
+          },
+          "OBJECT": {
+            "attn_on_target": 1.068926613889687e-09,
+            "out_err": 1.5016008615493774
+          },
+          "DEST": {
+            "attn_on_target": 6.080566172100843e-12,
+            "out_err": 3.4584810733795166
+          },
+          "GRIPPER": {
+            "attn_on_target": 0.00642029894515872,
+            "out_err": 0.7296617031097412
+          },
+          "OBJ_OFFSET": {
+            "attn_on_target": 0.00021917572303209454,
+            "out_err": 1.3596042394638062
+          },
+          "DEST_OFFSET": {
+            "attn_on_target": 0.3835771977901459,
+            "out_err": 1.13673734664917
+          },
+          "CONTROL": {
+            "attn_on_target": 0.7655526995658875
+          }
+        },
+        "train_s": 1396.2025382518768
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+numpy>=1.21
+torch>=2.0
+matplotlib>=3.5    # scripts/visualize.py
+pillow>=9          # GIFs in scripts/visualize.py
+pytest>=7          # tests
+anthropic          # optional: --design claude

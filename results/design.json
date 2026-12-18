@@ -1,0 +1,84 @@
+{
+  "modules": [
+    {
+      "name": "LANG",
+      "description": "Find the words naming the object to manipulate.",
+      "inputs": [],
+      "attend": [
+        "language:{object}"
+      ],
+      "output": null
+    },
+    {
+      "name": "OBJECT",
+      "description": "Locate the instructed object in the image.",
+      "inputs": [
+        "LANG"
+      ],
+      "attend": [
+        "image:{object}"
+      ],
+      "output": "xy:{object}"
+    },
+    {
+      "name": "DEST",
+      "description": "Locate the destination (the bowl) in the image.",
+      "inputs": [],
+      "attend": [
+        "image:{destination}"
+      ],
+      "output": "xy:{destination}"
+    },
+    {
+      "name": "GRIPPER",
+      "description": "Locate the robot gripper in the image.",
+      "inputs": [],
+      "attend": [
+        "image:robot gripper"
+      ],
+      "output": "xy:robot gripper"
+    },
+    {
+      "name": "OBJ_OFFSET",
+      "description": "Vector from the gripper to the object.",
+      "inputs": [
+        "OBJECT",
+        "GRIPPER"
+      ],
+      "attend": [
+        "module:OBJECT",
+        "module:GRIPPER"
+      ],
+      "output": "offset:robot gripper->{object}"
+    },
+    {
+      "name": "DEST_OFFSET",
+      "description": "Vector from the gripper to the destination.",
+      "inputs": [
+        "DEST",
+        "GRIPPER"
+      ],
+      "attend": [
+        "module:DEST",
+        "module:GRIPPER"
+      ],
+      "output": "offset:robot gripper->{destination}"
+    },
+    {
+      "name": "CONTROL",
+      "description": "Choose the next motions and gripper command from the task words, both offsets and the gripper state.",
+      "inputs": [
+        "LANG",
+        "OBJ_OFFSET",
+        "DEST_OFFSET"
+      ],
+      "attend": [
+        "module:LANG",
+        "module:OBJ_OFFSET",
+        "module:DEST_OFFSET",
+        "proprio"
+      ],
+      "output": "action"
+    }
+  ]
+}

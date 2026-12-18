@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy matplotlib pillow pytest
+      - name: Run tests
+        run: python -m pytest -q tests
+      - name: Smoke-run the pipeline
+        run: python scripts/run_experiment.py --demos 3 --epochs 1 --eval 2 --variants automa baseline_e2e --out /tmp/smoke
